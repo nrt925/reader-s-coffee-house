@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Reader's Coffee House</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600&family=Open+Sans:wght@300;400;600&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary-color: #964B00;
+            --secondary-color: #F7F7F7;
+            --accent-color: #452B1F;
+            --font-heading: 'Playfair Display', serif;
+            --font-body: 'Open Sans', sans-serif;
+        }
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+        body {
+            font-family: var(--font-body);
+            line-height: 1.6;
+            color: var(--accent-color);
+            background-color: var(--secondary-color);
+        }
+        h1, h2, h3 {
+            font-family: var(--font-heading);
+            color: var(--primary-color);
+        }
+        .nav-bar {
+            position: sticky;
+            top: 0;
+            background-color: var(--primary-color);
+            color: var(--secondary-color);
+            padding: 1em;
+            text-align: center;
+            z-index: 1000;
+        }
+        .nav-bar a {
+            color: var(--secondary-color);
+            text-decoration: none;
+            margin: 0 1em;
+        }
+        .hero {
+            background-image: linear-gradient(rgba(0,0,0,0.5), rgba(0,0,0,0.5)), url('https://source.unsplash.com/1600x900/?coffee,cafe');
+            background-size: cover;
+            background-position: center;
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            color: var(--secondary-color);
+            text-align: center;
+        }
+        .hero h1 {
+            font-size: 3em;
+        }
+        .rating {
+            color: gold;
+        }
+        .cta-btn {
+            background-color: var(--primary-color);
+            color: var(--secondary-color);
+            border: none;
+            padding: 1em 2em;
+            font-size: 1em;
+            cursor: pointer;
+            margin: 1em;
+        }
+        .section {
+            padding: 4em 2em;
+        }
+        .about, .services, .contact {
+            background-color: var(--secondary-color);
+        }
+        .services ul {
+            list-style: none;
+        }
+        .services li {
+            margin-bottom: 1em;
+        }
+        .form-container {
+            background-color: var(--secondary-color);
+            padding: 2em;
+            box-shadow: 0 0 10px rgba(0,0,0,0.1);
+        }
+        form input, form select {
+            width: 100%;
+            padding: 1em;
+            margin-bottom: 1em;
+            border: 1px solid #ddd;
+        }
+        .whatsapp-btn {
+            position: fixed;
+            bottom: 1em;
+            right: 1em;
+            background-color: #25D366;
+            color: var(--secondary-color);
+            border: none;
+            padding: 1em;
+            border-radius: 50%;
+            cursor: pointer;
+            z-index: 1000;
+        }
+        .footer {
+            background-color: var(--primary-color);
+            color: var(--secondary-color);
+            text-align: center;
+            padding: 1em;
+        }
+        .animate-fade-in {
+            opacity: 0;
+            transform: translateY(20px);
+            transition: opacity 0.6s, transform 0.6s;
+        }
+        .animate-fade-in.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        @media (max-width: 768px) {
+            .hero h1 {
+                font-size: 2em;
+            }
+        }
+    </style>
+</head>
+<body>
+    <nav class="nav-bar">
+        <a href="#home">Reader's Coffee House</a>
+        <a href="#about">About</a>
+        <a href="#services">Services</a>
+        <a href="#booking">Booking</a>
+        <a href="#contact">Contact</a>
+    </nav>
+    <section id="home" class="hero">
+        <div>
+            <h1>Reader's Coffee House</h1>
+            <p>Coffee, Books, and Comfort</p>
+            <p class="rating">&#9733;&#9733;&#9733;&#9733;&#9733; 4.2/5 (726 reviews)</p>
+            <button class="cta-btn">Book a Table</button>
+            <button class="cta-btn">View Menu</button>
+        </div>
+    </section>
+    <section id="about" class="section about animate-fade-in">
+        <h2>About Us</h2>
+        <p>Reader's Coffee House is a cozy haven for book lovers and coffee enthusiasts alike. Located in the heart of Noida, our cafe offers a wide selection of specialty coffees, delicious food, and a vast library of books to browse through.</p>
+    </section>
+    <section id="services" class="section services animate-fade-in">
+        <h2>Our Menu</h2>
+        <ul>
+            <li>Cappuccino - $4</li>
+            <li>Latte - $4.5</li>
+            <li>Mocha - $5</li>
+            <li>Espresso - $3</li>
+            <li>Tea - $3</li>
+            <li>Sandwiches - $8-$10</li>
+            <li>Salads - $10-$12</li>
+            <li>Cakes and Pastries - $5-$7</li>
+        </ul>
+    </section>
+    <section id="booking" class="section booking animate-fade-in">
+        <h2>Book a Table</h2>
+        <div class="form-container">
+            <form action="https://formspree.io/f/REPLACE_FORM_ID" method="POST">
+                <input type="text" name="name" placeholder="Name">
+                <input type="tel" name="phone" placeholder="Phone">
+                <input type="date" name="date">
+                <select name="time">
+                    <option value="10:00">10:00 AM</option>
+                    <option value="11:00">11:00 AM</option>
+                    <option value="12:00">12:00 PM</option>
+                    <option value="13:00">1:00 PM</option>
+                    <option value="14:00">2:00 PM</option>
+                    <option value="15:00">3:00 PM</option>
+                    <option value="16:00">4:00 PM</option>
+                    <option value="17:00">5:00 PM</option>
+                    <option value="18:00">6:00 PM</option>
+                    <option value="19:00">7:00 PM</option>
+                    <option value="20:00">8:00 PM</option>
+                </select>
+                <select name="guests">
+                    <option value="1">1 guest</option>
+                    <option value="2">2 guests</option>
+                    <option value="3">3 guests</option>
+                    <option value="4">4 guests</option>
+                    <option value="5">5 guests</option>
+                    <option value="6">6 guests</option>
+                </select>
+                <button type="submit" class="cta-btn">Book Now</button>
+            </form>
+        </div>
+    </section>
+    <section id="contact" class="section contact animate-fade-in">
+        <h2>Contact Us</h2>
+        <p>Phone: +91 75003 00303</p>
+        <p>Address: 3rd Floor, P-15, P Block, Pocket I, Sector 18, Noida, Uttar Pradesh 201301, India</p>
+        <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3504.452131986451!2d77.3244754!3d28.5689023!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x0%3A0x0!2zMjjCs035CjExLjAiTmIgNzc8wrAxOSc0MS4xIkU!5e0!3m2!1sen!2sin!4v1623423423423!5m2!1sen!2sin" width="100%" height="300" frameborder="0" style="border:0;" allowfullscreen="" aria-hidden="false" tabindex="0"></iframe>
+    </section>
+    <button class="whatsapp-btn" onclick="window.open('https://wa.me/91','_blank')">WhatsApp</button>
+    <footer class="footer">
+        <p>&copy; 2023 Reader's Coffee House. All rights reserved.</p>
+    </footer>
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            const animateElements = document.querySelectorAll('.animate-fade-in');
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach((entry) => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('visible');
+                    }
+                });
+            }, { threshold: 0.2 });
+            animateElements.forEach((element) => {
+                observer.observe(element);
+            });
+        });
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                document.querySelector(this.getAttribute('href')).scrollIntoView({
+                    behavior: 'smooth'
+                });
+            });
+        });
+    </script>
+</body>
+</html>
